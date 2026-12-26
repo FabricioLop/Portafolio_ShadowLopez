@@ -1,14 +1,5 @@
-<div class="splash-wrap" [class.hiding]="hiding()">
-
-  <div class="splash-body">
-    <div class="name-block">
-      <span class="n-first">FABRICIO</span>
-      <span class="n-last">LOPEZ</span>
-    </div>
-    <div class="splash-line-divider"></div>
-    <p class="splash-role">Software Engineer &nbsp;·&nbsp; Lima, Perú</p>
-  </div>
-
-  <p class="splash-hint" [class.visible]="showSkip()">toca para continuar</p>
-
+<div class="splash" [class.hiding]="hiding()" aria-hidden="true">
+  <p class="name">Fabricio Lopez</p>
+  <p class="role">{{ ts.t().splash.role }}</p>
+  <p class="hint" [class.visible]="showSkip()">{{ ts.t().splash.skip }}</p>
 </div>

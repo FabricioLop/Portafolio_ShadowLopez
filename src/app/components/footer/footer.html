@@ -1,98 +1,62 @@
-<footer id="contact" class="footer-section">
-  <div class="footer-container">
-
-    <!-- Left: Info -->
-    <div class="footer-info">
-      <div class="availability-badge">
-        <span class="pulse-dot"></span>
-        <span>{{ ts.t().contact.availability }}</span>
-      </div>
-      <h2 class="footer-title">{{ ts.t().contact.title }}</h2>
-      <p class="footer-quote-dynamic">"{{ fraseActual }}<span class="cursor-type">|</span>"</p>
-      <ul class="contact-list">
-        <li>Lima, Perú</li>
-        <li>
-          <a href="mailto:fabrixxlop@gmail.com">fabrixxlop&#64;gmail.com</a>
-          <span class="list-sep">·</span>
-          <a href="mailto:u202215695@upc.edu.pe">u202215695&#64;upc.edu.pe</a>
-        </li>
-        <li>
-          <a href="https://wa.me/51971464744" target="_blank">+51 971 464 744</a>
-        </li>
+<footer id="contact" class="contact">
+  <div class="section wrap">
+    <div class="section-side">
+      <h2>{{ ts.t().contact.title }}</h2>
+      <p>{{ ts.t().contact.intro }}</p>
+      <ul class="ways">
+        <li><a class="link" href="mailto:fabrixxlop@gmail.com">fabrixxlop&#64;gmail.com</a></li>
+        <li><a class="link" href="mailto:u202215695@upc.edu.pe">u202215695&#64;upc.edu.pe</a></li>
+        <li><a class="link" href="https://wa.me/51971464744" target="_blank" rel="noopener noreferrer">WhatsApp +51 971 464 744</a></li>
+        <li><a class="link" href="https://www.linkedin.com/in/fabricio-lopez-dev/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a class="link" href="https://github.com/FabricioLop" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a class="link" href="cv-english.pdf" download="CV_Fabricio_Lopez.pdf">{{ ts.t().contact.cv }}</a></li>
       </ul>
-
-      <!-- Social & CV -->
-      <div class="footer-actions-inline">
-        <h3 class="actions-title">{{ ts.t().contact.connect }}</h3>
-        <div class="social-links">
-          <a href="https://www.linkedin.com/in/fabricio-lopez-dev/" target="_blank" class="social-btn linkedin">
-            <i class="devicon-linkedin-plain"></i> LinkedIn
-          </a>
-          <a href="https://github.com/FabricioLop" target="_blank" class="social-btn github">
-            <i class="devicon-github-original"></i> GitHub
-          </a>
-        </div>
-        <div class="cv-buttons">
-          <a href="cv-espanol.pdf" download="CV_Fabricio_Lopez_ES.pdf" class="btn-cv">
-            {{ ts.t().contact.download_es }}
-          </a>
-          <a href="cv-english.pdf" download="CV_Fabricio_Lopez_EN.pdf" class="btn-cv">
-            {{ ts.t().contact.download_en }}
-          </a>
-        </div>
-      </div>
     </div>
 
-    <!-- Right: Contact Form -->
-    <div class="footer-form">
-      <h3 class="form-title">{{ ts.t().contact.form_title }}</h3>
-      <div class="contact-form">
+    <div appReveal>
+      <h3 class="form-title" id="form-title">{{ ts.t().contact.form_title }}</h3>
+      <form class="contact-form" (ngSubmit)="sendForm()" aria-labelledby="form-title" novalidate>
         <div class="form-row">
           <div class="form-group">
-            <input type="text" class="form-input" [placeholder]="ts.t().contact.name"
+            <label class="form-label" for="cf-name">{{ ts.t().contact.name }} <span class="req" aria-hidden="true">*</span></label>
+            <input id="cf-name" name="name" type="text" class="form-input" autocomplete="name" required
               [value]="formName()" (input)="formName.set($any($event.target).value)" />
           </div>
           <div class="form-group">
-            <input type="email" class="form-input" [placeholder]="ts.t().contact.email"
+            <label class="form-label" for="cf-email">{{ ts.t().contact.email }} <span class="req" aria-hidden="true">*</span></label>
+            <input id="cf-email" name="email" type="email" class="form-input" autocomplete="email" required inputmode="email"
               [value]="formEmail()" (input)="formEmail.set($any($event.target).value)" />
           </div>
         </div>
         <div class="form-group">
-          <input type="text" class="form-input" [placeholder]="ts.t().contact.subject"
+          <label class="form-label" for="cf-subject">{{ ts.t().contact.subject }}</label>
+          <input id="cf-subject" name="subject" type="text" class="form-input"
             [value]="formSubject()" (input)="formSubject.set($any($event.target).value)" />
         </div>
         <div class="form-group">
-          <textarea class="form-input form-textarea" [placeholder]="ts.t().contact.message" rows="5"
+          <label class="form-label" for="cf-message">{{ ts.t().contact.message }} <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="cf-message" name="message" class="form-input form-textarea" rows="5" required
             [value]="formMessage()" (input)="formMessage.set($any($event.target).value)"></textarea>
         </div>
-        <button class="btn-send" (click)="sendForm()"
+        <button type="submit" class="btn btn-solid"
           [disabled]="formStatus() === 'sending' || formStatus() === 'success'">
           @if (formStatus() === 'sending') {
-            <span class="spinner"></span> {{ ts.t().contact.sending }}
+            {{ ts.t().contact.sending }}
           } @else {
             {{ ts.t().contact.send }}
           }
         </button>
-        @if (formStatus() === 'success') {
-          <p class="form-feedback success">{{ ts.t().contact.success }}</p>
-        }
-        @if (formStatus() === 'error') {
-          <p class="form-feedback error">{{ ts.t().contact.error }}</p>
-        }
-      </div>
+        <p class="form-feedback" role="status" aria-live="polite"
+           [class.success]="formStatus() === 'success'"
+           [class.error]="formStatus() === 'error' || formStatus() === 'missing' || formStatus() === 'bad-email'">
+          @if (formStatus() === 'success') { {{ ts.t().contact.success }} }
+          @else if (formStatus() === 'error') { {{ ts.t().contact.error }} }
+          @else if (formStatus() === 'missing') { {{ ts.t().contact.required }} }
+          @else if (formStatus() === 'bad-email') { {{ ts.t().contact.invalid_email }} }
+        </p>
+      </form>
     </div>
-
   </div>
 
-  <!-- Footer bottom -->
-  <div class="footer-bottom">
-    <div class="quick-links">
-      <a href="#about">{{ ts.t().footer_bottom.quick_about }}</a>
-      <a href="#timeline">{{ ts.t().footer_bottom.quick_timeline }}</a>
-      <a href="#projects">{{ ts.t().footer_bottom.quick_projects }}</a>
-      <a href="#skills">{{ ts.t().footer_bottom.quick_skills }}</a>
-      <a href="#certificates">{{ ts.t().footer_bottom.quick_certs }}</a>
-    </div>
-    <p>&copy; 2026 Fabricio Lopez (&lt;ShadowLopez /&gt;). {{ ts.t().footer_bottom.rights }}</p>
-  </div>
+  <p class="legal wrap">&copy; {{ year }} Fabricio Lopez (ShadowLopez). {{ ts.t().contact.rights }}</p>
 </footer>

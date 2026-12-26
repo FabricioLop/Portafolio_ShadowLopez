@@ -1,43 +1,32 @@
-<section id="certificates" class="certs-section">
-  <div class="certs-header slide-in">
-    <h2 class="section-title">{{ ts.t().certificates.title }} <span class="highlight">{{ ts.t().certificates.title_highlight }}</span></h2>
-    <p class="certs-subtitle">{{ ts.t().certificates.subtitle }}</p>
-    <div class="certs-counter">
-      <span class="counter-number">{{ totalCerts }}</span>
-      <span class="counter-label">{{ ts.t().certificates.obtained }}</span>
-    </div>
-  </div>
+<section id="certificates" class="section wrap">
+  <header class="section-side">
+    <h2>{{ ts.t().certificates.title }}</h2>
+    <p>{{ ts.t().certificates.intro }}</p>
+  </header>
 
-  <div class="certs-accordion">
+  <div>
     @for (cat of categories; track cat.title; let i = $index) {
-      <div class="accordion-item hover-glow" [class.is-open]="openCategory() === i" [style.--cat-color]="cat.color">
-        <button class="accordion-header" (click)="toggle(i)">
-          <div class="accordion-left">
-            <span class="cat-icon">{{ cat.icon }}</span>
-            <div class="cat-info">
-              <span class="cat-title">{{ cat.title }}</span>
-              <span class="cat-issuer">{{ cat.issuer }}</span>
-            </div>
-          </div>
-          <div class="accordion-right">
-            <span class="cert-count">{{ cat.certs.length }} certs</span>
-            <span class="chevron">{{ openCategory() === i ? '▲' : '▼' }}</span>
-          </div>
-        </button>
-        <div class="accordion-body">
-          <ul class="cert-list">
+      <div class="cat" [class.open]="openCategory() === i" appReveal>
+        <h3>
+          <button type="button" (click)="toggle(i)" [id]="'cert-header-' + i"
+                  [attr.aria-expanded]="openCategory() === i"
+                  [attr.aria-controls]="'cert-panel-' + i">
+            <span class="cat-title">{{ title(cat) }}</span>
+            <span class="cat-issuer">{{ cat.issuer }}</span>
+            <span class="cat-count">{{ cat.certs.length }}</span>
+            <span class="sign" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="panel" role="region" [id]="'cert-panel-' + i"
+             [attr.aria-labelledby]="'cert-header-' + i"
+             [attr.inert]="openCategory() === i ? null : ''">
+          <ul>
             @for (cert of cat.certs; track cert.name) {
-              <li class="cert-item">
-                <div class="cert-item-left">
-                  <span class="cert-dot"></span>
-                  <span class="cert-name">{{ cert.name }}</span>
-                </div>
-                <div class="cert-item-right">
-                  <span class="cert-date">{{ cert.issued }}</span>
-                  <a [href]="cert.verifyUrl" target="_blank" rel="noopener noreferrer" class="verify-btn">
-                    {{ ts.t().certificates.verify }}
-                  </a>
-                </div>
+              <li>
+                <span [class.featured]="cert.featured">{{ cert.name }}</span>
+                <span class="meta">{{ cert.issued }}</span>
+                <a class="link" [href]="cert.verifyUrl" target="_blank" rel="noopener noreferrer"
+                   [attr.aria-label]="ts.t().certificates.verify + ': ' + cert.name">{{ ts.t().certificates.verify }}</a>
               </li>
             }
           </ul>

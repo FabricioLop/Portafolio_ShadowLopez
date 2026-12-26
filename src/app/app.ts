@@ -1,48 +1,45 @@
-import { Component, inject, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Navbar }         from './components/navbar/navbar';
 import { Splash }         from './components/splash/splash';
-import { ScrollProgress } from './components/scroll-progress/scroll-progress';
 import { About }          from './components/about/about';
 import { Timeline }       from './components/timeline/timeline';
 import { Projects }       from './components/projects/projects';
 import { Skills }         from './components/skills/skills';
-import { Certificates }   from './components/certificates/certificates';
+import { Certificates, TOTAL_CERTS } from './components/certificates/certificates';
 import { Footer }         from './components/footer/footer';
+import { BackToTop }      from './components/back-to-top/back-to-top';
 import { TranslationService } from './services/translation.service';
+import { ALL_PROJECTS }   from './data/projects';
+import { MANDU_START, monthsSince } from './utils/experience';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [
-    CommonModule, Navbar, Splash, ScrollProgress,
-    About, Timeline, Projects, Skills, Certificates, Footer
+    Navbar, Splash,
+    About, Timeline, Projects, Skills, Certificates, Footer, BackToTop
   ],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
   ts = inject(TranslationService);
-  showSplash = signal(true);
+
+  /** El splash es un overlay: el contenido se renderiza debajo desde el primer frame. */
+  showSplash = signal(Splash.shouldShow());
+
+  /** Todas las cifras se calculan de los datos: no hay números que mantener a mano. */
+  readonly facts = computed(() => {
+    const t = this.ts.t().hero;
+    return [
+      { value: ALL_PROJECTS.length, label: t.stat_projects },
+      { value: ALL_PROJECTS.filter(p => p.disciplines.includes('AI')).length, label: t.stat_ai },
+      { value: monthsSince(MANDU_START), label: t.stat_mandu },
+      { value: TOTAL_CERTS, label: t.stat_certs },
+    ];
+  });
 
   onSplashDone() {
     this.showSplash.set(false);
-  }
-
-  onPhotoTilt(event: MouseEvent) {
-    const el = event.currentTarget as HTMLElement;
-    const rect = el.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    const dx = (event.clientX - cx) / (rect.width / 2);
-    const dy = (event.clientY - cy) / (rect.height / 2);
-    el.style.transition = 'transform 0.08s ease';
-    el.style.transform = `perspective(700px) rotateY(${dx * 7}deg) rotateX(${-dy * 7}deg)`;
-  }
-
-  onPhotoReset(event: MouseEvent) {
-    const el = event.currentTarget as HTMLElement;
-    el.style.transition = 'transform 0.55s ease';
-    el.style.transform = 'perspective(700px) rotateY(0deg) rotateX(0deg)';
   }
 }

@@ -1,81 +1,48 @@
-<!-- Splash screen -->
+<a class="skip-link" href="#main">{{ ts.t().nav.skip_to_content }}</a>
+
+<!-- Splash: overlay decorativo, el contenido de abajo ya está renderizado -->
 @if (showSplash()) {
   <app-splash (done)="onSplashDone()"></app-splash>
 }
 
-<!-- Main content -->
-@if (!showSplash()) {
-  <app-navbar></app-navbar>
+<app-navbar></app-navbar>
 
-  <main class="hero-section">
-    <div class="hero-container">
-
-      <!-- Text side -->
-      <div class="hero-text">
-        <p class="hero-eyebrow">{{ ts.t().hero.eyebrow }}</p>
-        <h1 class="hero-name">
-          <span class="name-main">Fabricio</span>
-          <span class="name-sub">Lopez</span>
-        </h1>
-        <p class="hero-role">{{ ts.t().hero.role }}</p>
-        <div class="hero-avail">
-          <span class="avail-pulse"></span>
-          {{ ts.t().hero.availability }}
-        </div>
-        <div class="hero-cta">
-          <a href="#projects" class="btn-fill">{{ ts.t().hero.cta_projects }}</a>
-          <a href="#contact" class="btn-ghost">{{ ts.t().hero.cta_contact }}</a>
-        </div>
-      </div>
-
-      <!-- Photo side -->
-      <div class="hero-photo-side">
-        <div class="hero-photo-card"
-             (mousemove)="onPhotoTilt($event)"
-             (mouseleave)="onPhotoReset($event)">
-          <img src="assets/perfil.jpeg" alt="Fabricio Lopez — Software Engineer" class="hero-img"
-               fetchpriority="high" decoding="async">
-          <div class="photo-overlay"></div>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Marquee strip -->
-    <div class="hero-marquee">
-      <div class="marquee-track">
-        <span>Spring Boot</span><span class="msep">·</span>
-        <span>Angular</span><span class="msep">·</span>
-        <span>AWS EC2</span><span class="msep">·</span>
-        <span>Docker</span><span class="msep">·</span>
-        <span>TypeScript</span><span class="msep">·</span>
-        <span>PostgreSQL</span><span class="msep">·</span>
-        <span>FastAPI</span><span class="msep">·</span>
-        <span>Next.js</span><span class="msep">·</span>
-        <span>GitHub Actions</span><span class="msep">·</span>
-        <span>Linux</span><span class="msep">·</span>
-        <span>Supabase</span><span class="msep">·</span>
-        <span>n8n</span><span class="msep">·</span>
-        <span>Spring Boot</span><span class="msep">·</span>
-        <span>Angular</span><span class="msep">·</span>
-        <span>AWS EC2</span><span class="msep">·</span>
-        <span>Docker</span><span class="msep">·</span>
-        <span>TypeScript</span><span class="msep">·</span>
-        <span>PostgreSQL</span><span class="msep">·</span>
-        <span>FastAPI</span><span class="msep">·</span>
-        <span>Next.js</span><span class="msep">·</span>
-        <span>GitHub Actions</span><span class="msep">·</span>
-        <span>Linux</span><span class="msep">·</span>
-        <span>Supabase</span><span class="msep">·</span>
-        <span>n8n</span><span class="msep">·</span>
+<main id="main">
+  <section id="top" class="hero wrap">
+    <div class="hero-text">
+      <h1>
+        <span>{{ ts.t().hero.line1 }}</span>
+        <span>{{ ts.t().hero.line2 }}</span>
+      </h1>
+      <p class="hero-lead">{{ ts.t().hero.lead }}</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-solid">{{ ts.t().hero.cta_projects }}</a>
+        <a href="cv-english.pdf" download="CV_Fabricio_Lopez.pdf" class="btn">{{ ts.t().hero.cta_cv }}</a>
       </div>
     </div>
-  </main>
 
-  <app-about></app-about>
-  <app-timeline></app-timeline>
+    <figure class="hero-photo">
+      <img src="assets/perfil.webp" alt="Fabricio Lopez" width="880" height="1100"
+           fetchpriority="high" decoding="async">
+      <figcaption>{{ ts.t().hero.caption }}</figcaption>
+    </figure>
+
+    <dl class="facts">
+      @for (f of facts(); track f.label) {
+        <div>
+          <dt>{{ f.label }}</dt>
+          <dd>{{ f.value }}</dd>
+        </div>
+      }
+    </dl>
+  </section>
+
   <app-projects></app-projects>
   <app-skills></app-skills>
+  <app-about></app-about>
+  <app-timeline></app-timeline>
   <app-certificates></app-certificates>
-  <app-footer></app-footer>
-}
+</main>
+
+<app-footer></app-footer>
+<app-back-to-top></app-back-to-top>

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <title>Fabricio Lopez — Software Engineer & QA | ShadowLopez</title>
+  <title>Fabricio Lopez | DevOps, AI & Backend</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -12,20 +12,21 @@
   <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="favicon.ico">
 
-  <!-- Theme color (mobile browser chrome) -->
-  <meta name="theme-color" content="#8b5cf6">
+  <!-- Theme color (mobile browser chrome) — ThemeService lo sincroniza al cambiar de tema -->
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light dark">
 
   <!-- SEO primario -->
-  <meta name="description" content="Portafolio de Fabricio Lopez (ShadowLopez) — Software Engineer especializado en Backend y Cloud-native. QA Trainee en Mandu - Visma y estudiante de Ingeniería de Software en la UPC, Lima, Perú.">
-  <meta name="keywords" content="Fabricio Lopez, ShadowLopez, Software Engineer, QA Engineer, Backend Developer, Java, Spring Boot, Angular, TypeScript, AWS, Docker, DevSecOps, FastAPI, Lima, Peru, UPC, Mandu Visma">
+  <meta name="description" content="Portafolio de Fabricio Lopez (ShadowLopez): DevOps, ingeniería de IA y backend. Proyectos con GitHub Actions, Docker, Azure, RAG, TensorFlow, FastAPI y Spring Boot. Estudiante de Ingeniería de Software en la UPC, Lima.">
+  <meta name="keywords" content="Fabricio Lopez, ShadowLopez, DevOps, AI Engineer, Backend Developer, MLOps, RAG, Java, Spring Boot, Python, FastAPI, Azure, AWS, Docker, GitHub Actions, Lima, Peru, UPC">
   <meta name="author" content="Fabricio Lopez">
   <meta name="robots" content="index, follow, max-image-preview:large">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://portafolio-shadow-lopez.vercel.app/">
-  <meta property="og:title" content="Fabricio Lopez — Software Engineer & QA | ShadowLopez">
-  <meta property="og:description" content="Backend Developer y QA Trainee en Mandu - Visma. Proyectos reales con Java, Spring Boot, Angular, FastAPI y AWS. Estudiante UPC Lima.">
+  <meta property="og:title" content="Fabricio Lopez | DevOps, AI & Backend">
+  <meta property="og:description" content="Portafolio de Fabricio Lopez (ShadowLopez): DevOps, ingeniería de IA y backend. Proyectos con GitHub Actions, Docker, Azure, RAG, TensorFlow, FastAPI y Spring Boot. Estudiante de Ingeniería de Software en la UPC, Lima.">
   <meta property="og:image" content="https://portafolio-shadow-lopez.vercel.app/assets/image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -35,37 +36,28 @@
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Fabricio Lopez — Software Engineer & QA | ShadowLopez">
-  <meta name="twitter:description" content="Backend Developer y QA Trainee en Mandu - Visma. Java · Spring Boot · Angular · AWS · DevSecOps. Lima, Perú.">
+  <meta name="twitter:title" content="Fabricio Lopez | DevOps, AI & Backend">
+  <meta name="twitter:description" content="Portafolio de Fabricio Lopez (ShadowLopez): DevOps, ingeniería de IA y backend. Proyectos con GitHub Actions, Docker, Azure, RAG, TensorFlow, FastAPI y Spring Boot. Estudiante de Ingeniería de Software en la UPC, Lima.">
   <meta name="twitter:image" content="https://portafolio-shadow-lopez.vercel.app/assets/image.png">
 
   <!-- Authorship -->
   <meta property="article:author" content="https://www.linkedin.com/in/fabricio-lopez-dev/">
   <meta property="article:published_time" content="2026-03-03T00:00:00Z">
-  <meta property="article:modified_time" content="2026-04-15T00:00:00Z">
+  <meta property="article:modified_time" content="2026-12-26T00:00:00Z">
 
   <!-- DNS Prefetch para recursos externos -->
   <link rel="dns-prefetch" href="https://fonts.googleapis.com">
   <link rel="dns-prefetch" href="https://fonts.gstatic.com">
-  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 
   <!-- Preconnect crítico para fuentes -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- Fuentes (carga prioritaria con display=swap) -->
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Devicons — diferido, no bloquea render inicial -->
-  <link rel="stylesheet" type="text/css"
-        href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
-        media="print" onload="this.media='all'">
-  <noscript>
-    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-  </noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap" rel="stylesheet">
 
   <!-- Preload imagen hero (LCP — Largest Contentful Paint) -->
-  <link rel="preload" as="image" href="assets/perfil.jpeg" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/perfil.webp" fetchpriority="high">
 
   <!-- JSON-LD — Datos estructurados -->
   <script type="application/ld+json">
@@ -77,7 +69,7 @@
         "@id": "https://portafolio-shadow-lopez.vercel.app/#person",
         "name": "Fabricio Lopez",
         "alternateName": "ShadowLopez",
-        "jobTitle": "Software Engineer · QA Trainee",
+        "jobTitle": "QA Trainee",
         "worksFor": {
           "@type": "Organization",
           "name": "Mandu - Visma"
@@ -92,11 +84,10 @@
           "https://www.linkedin.com/in/fabricio-lopez-dev/"
         ],
         "knowsAbout": [
-          "Java", "Spring Boot", "Kotlin", "Python", "FastAPI", "Django",
-          "Angular", "TypeScript", "Next.js",
-          "AWS", "Docker", "GitHub Actions", "DevSecOps",
-          "QA Testing", "Selenium", "Playwright",
-          "PostgreSQL", "MySQL", "MongoDB", "Redis"
+          "DevOps", "AI Engineering", "Backend", "MLOps", "RAG",
+          "Java", "Spring Boot", "Python", "FastAPI", "TensorFlow",
+          "Azure", "AWS", "Docker", "GitHub Actions",
+          "PostgreSQL", "MySQL", "QA Testing"
         ],
         "address": {
           "@type": "PostalAddress",
@@ -109,12 +100,24 @@
         "@id": "https://portafolio-shadow-lopez.vercel.app/#website",
         "name": "ShadowLopez — Software Engineer Portfolio",
         "url": "https://portafolio-shadow-lopez.vercel.app/",
-        "description": "Portafolio profesional de Fabricio Lopez — Backend Developer y QA Trainee en Mandu - Visma, estudiante UPC Lima.",
+        "description": "Portafolio de Fabricio Lopez (ShadowLopez): DevOps, ingeniería de IA y backend. Proyectos con GitHub Actions, Docker, Azure, RAG, TensorFlow, FastAPI y Spring Boot. Estudiante de Ingeniería de Software en la UPC, Lima.",
         "author": { "@id": "https://portafolio-shadow-lopez.vercel.app/#person" },
         "inLanguage": ["es", "en"]
       }
     ]
   }
+  </script>
+
+  <!-- Aplica el tema guardado antes del primer pintado (evita el parpadeo al recargar) -->
+  <script>
+    (function () {
+      try {
+        var dark = localStorage.getItem('theme') === 'dark';
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        var lang = localStorage.getItem('lang');
+        if (lang === 'es' || lang === 'en') document.documentElement.lang = lang;
+      } catch (e) {}
+    })();
   </script>
 </head>
 <body>

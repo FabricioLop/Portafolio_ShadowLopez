@@ -1,304 +1,59 @@
-/* =============================================
-   HERO SECTION
-   ============================================= */
-.hero-section {
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 0 6%;
-  overflow: hidden;
-  background: var(--bg-dark);
-  background-image: radial-gradient(circle, rgba(167, 139, 250, 0.035) 1px, transparent 1px);
-  background-size: 40px 40px;
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  column-gap: clamp(32px, 6vw, 88px);
+  align-items: end;
+  padding-top: clamp(40px, 6vw, 72px);
 }
-
-/* Radial glow — top right */
-.hero-section::before {
-  content: '';
-  position: absolute;
-  top: -15%;
-  right: -8%;
-  width: 55%;
-  height: 85%;
-  background: radial-gradient(ellipse at top right, rgba(124, 58, 237, 0.09) 0%, transparent 65%);
-  pointer-events: none;
-}
-
-/* Radial glow — bottom left */
-.hero-section::after {
-  content: '';
-  position: absolute;
-  bottom: 8%;
-  left: -6%;
-  width: 40%;
-  height: 50%;
-  background: radial-gradient(ellipse at bottom left, rgba(124, 58, 237, 0.05) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-/* ─── Container ─── */
-.hero-container {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 60px;
-  max-width: 1200px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 110px 0 55px;
-}
-
-/* ─── Text side ─── */
-.hero-text {
-  flex: 1;
-  min-width: 280px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.hero-eyebrow {
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--color-primary-light);
-  opacity: 0.75;
-}
-
-.hero-name {
-  display: flex;
-  flex-direction: column;
-  line-height: 0.93;
-  gap: 0;
-}
-
-.name-main {
-  font-family: var(--font-display);
-  font-size: clamp(3.6rem, 8vw, 6.8rem);
-  font-weight: 800;
-  color: var(--text-main);
+h1 {
+  font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+  line-height: 1.02;
   letter-spacing: -0.025em;
 }
-
-.name-sub {
-  font-family: var(--font-display);
-  font-size: clamp(3.6rem, 8vw, 6.8rem);
-  font-weight: 800;
-  color: var(--color-primary-light);
-  letter-spacing: -0.025em;
-  opacity: 0.7;
+h1 span { display: block; }
+.hero-lead {
+  max-width: 54ch;
+  margin-top: 28px;
+  font-size: 1.125rem;
+  color: var(--ink-2);
 }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
-.hero-role {
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  color: var(--text-secondary);
-  font-weight: 400;
-  letter-spacing: 0.025em;
-}
-
-.hero-avail {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: #6ee7b7;
-  letter-spacing: 0.01em;
-}
-
-.avail-pulse {
-  flex-shrink: 0;
-  width: 7px;
-  height: 7px;
-  background: #34d399;
-  border-radius: 50%;
-  animation: pulse-avail 1.9s ease infinite;
-}
-
-@keyframes pulse-avail {
-  0%   { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
-  70%  { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
-}
-
-/* ─── CTA Buttons ─── */
-.hero-cta {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 6px;
-}
-
-.btn-fill {
-  display: inline-block;
-  padding: 11px 26px;
-  background: var(--color-primary);
-  color: #fff;
-  font-family: var(--font-body);
-  font-size: 0.875rem;
-  font-weight: 600;
-  border-radius: var(--radius-medium);
-  text-decoration: none;
-  letter-spacing: 0.02em;
-  transition: background 0.2s, transform 0.2s;
-}
-
-.btn-fill:hover {
-  background: var(--color-primary-light);
-  transform: translateY(-2px);
-}
-
-.btn-ghost {
-  display: inline-block;
-  padding: 11px 26px;
-  background: transparent;
-  color: var(--text-secondary);
-  font-family: var(--font-body);
-  font-size: 0.875rem;
-  font-weight: 500;
-  border-radius: var(--radius-medium);
-  border: 1px solid var(--border-color);
-  text-decoration: none;
-  letter-spacing: 0.02em;
-  transition: color 0.2s, border-color 0.2s, transform 0.2s;
-}
-
-.btn-ghost:hover {
-  color: var(--text-main);
-  border-color: rgba(167, 139, 250, 0.4);
-  transform: translateY(-2px);
-}
-
-/* ─── Photo side ─── */
-.hero-photo-side {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hero-photo-card {
-  position: relative;
-  width: 330px;
-  height: 415px;
-  border-radius: 4px;
-  overflow: hidden;
-  border: 1px solid rgba(167, 139, 250, 0.16);
-  box-shadow:
-    0 24px 64px rgba(0, 0, 0, 0.55),
-    0 0 0 1px rgba(124, 58, 237, 0.06);
-  transform-style: preserve-3d;
-  cursor: default;
-  transition: box-shadow 0.3s;
-}
-
-.hero-photo-card:hover {
-  box-shadow:
-    0 28px 72px rgba(0, 0, 0, 0.6),
-    0 0 0 1px rgba(124, 58, 237, 0.1),
-    0 0 40px rgba(124, 58, 237, 0.06);
-}
-
-.hero-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 28%;
+.hero-photo img {
   display: block;
-  filter: contrast(1.2) brightness(1.1) saturate(0.78);
-}
-
-/* Gradient overlay — vignette bottom + subtle tint */
-.photo-overlay {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(to bottom, transparent 50%, rgba(13, 11, 20, 0.55) 100%),
-    linear-gradient(135deg, rgba(124, 58, 237, 0.07) 0%, transparent 55%);
-  pointer-events: none;
-}
-
-
-/* =============================================
-   MARQUEE STRIP
-   ============================================= */
-.hero-marquee {
-  position: relative;
-  z-index: 1;
   width: 100%;
-  overflow: hidden;
-  border-top: 1px solid var(--border-color);
-  padding: 13px 0;
-  mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.hero-photo figcaption {
+  padding-top: 10px;
+  font: 400 0.875rem/1.4 var(--font); font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
 }
 
-.marquee-track {
+.facts {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: clamp(40px, 5vw, 64px);
+  border-block: 1px solid var(--ink);
+}
+.facts > div {
   display: flex;
-  align-items: center;
-  gap: 22px;
-  width: max-content;
-  animation: marquee-run 30s linear infinite;
-  white-space: nowrap;
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-  letter-spacing: 0.06em;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: 18px 20px 20px;
+  border-left: 1px solid var(--rule);
 }
+.facts > div:first-child { padding-left: 0; border-left: 0; }
+.facts dd { font: 650 2.5rem/1.1 var(--font); font-stretch: 88%; font-variant-numeric: lining-nums; }
+.facts dt { font-size: 0.9375rem; line-height: 1.35; color: var(--ink-2); }
 
-.marquee-track .msep {
-  color: var(--color-primary);
-  opacity: 0.4;
-  font-size: 0.6rem;
-}
-
-@keyframes marquee-run {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
-/* =============================================
-   RESPONSIVE
-   ============================================= */
-@media (max-width: 900px) {
-  .hero-container {
-    flex-direction: column-reverse;
-    align-items: center;
-    text-align: center;
-    padding: 100px 0 40px;
-    gap: 36px;
-  }
-
-  .hero-cta  { justify-content: center; }
-  .hero-avail { justify-content: center; }
-  .hero-eyebrow { justify-content: center; }
-
-  .hero-photo-card {
-    width: 260px;
-    height: 325px;
-  }
-}
-
-@media (max-width: 600px) {
-  .name-main,
-  .name-sub {
-    font-size: clamp(2.8rem, 14vw, 3.6rem);
-  }
-
-  .hero-photo-card {
-    width: 220px;
-    height: 275px;
-  }
-
-  .hero-section {
-    padding: 0 5%;
-  }
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; row-gap: 40px; }
+  .hero-photo { max-width: 340px; }
+  .facts { grid-template-columns: 1fr 1fr; margin-top: 0; }
+  .facts > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .facts > div:nth-child(n + 3) { border-top: 1px solid var(--rule); }
 }

@@ -1,98 +1,15 @@
-.skills-section {
-  padding: 100px 5%;
-  background-color: var(--bg-dark);
-  border-top: 1px solid var(--border-color);
-}
-
-.skills-header {
-  text-align: center;
-  margin-bottom: 60px;
-}
-
-.section-title {
-  font-size: 2.5rem;
-  color: var(--text-main);
-  margin-bottom: 10px;
-}
-
-.highlight {
-  color: var(--color-primary);
-}
-
-.skills-subtitle {
-  color: var(--text-secondary);
-  font-size: 1.1rem;
-}
-
-.skills-grid {
+.group {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 30px;
-  max-width: 1200px;
-  margin: 0 auto;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 6px 32px;
+  padding-block: 18px;
+  border-top: 1px solid var(--rule);
 }
+.group:first-child { padding-top: 0; border-top: 0; }
+dt { font-weight: 600; }
+dd { color: var(--ink-2); }
+.core { padding-block: 26px; }
+.core dt { padding-top: 6px; color: var(--accent); }
+.core dd { font: 500 clamp(1.25rem, 2vw, 1.625rem)/1.4 var(--font); font-stretch: 88%; letter-spacing: -0.01em; color: var(--ink); }
 
-.skill-box {
-  background-color: var(--bg-card);
-  padding: 30px;
-  border-radius: var(--radius-medium);
-  border: 1px solid rgba(138, 43, 226, 0.1);
-  transition: all 0.3s ease;
-}
-
-.hover-glow:hover {
-  transform: translateY(-5px);
-  border-color: rgba(138, 43, 226, 0.5);
-  box-shadow: 0 10px 30px rgba(138, 43, 226, 0.15);
-}
-
-.box-title {
-  color: var(--text-main);
-  font-size: 1.3rem;
-  margin-bottom: 25px;
-  padding-bottom: 10px;
-  border-bottom: 2px dashed var(--border-color);
-}
-
-.badges-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-/* El diseño de la insignia (Badge) */
-.tech-badge {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background-color: var(--color-primary-dim);
-  color: var(--text-secondary);
-  padding: 10px 16px;
-  border-radius: 25px;
-  font-size: 0.95rem;
-  font-weight: 500;
-  border: 1px solid var(--border-color);
-  transition: all 0.3s ease;
-  cursor: default;
-}
-
-/* El icono dentro de la insignia */
-.tech-badge i {
-  font-size: 1.3rem;
-  transition: transform 0.3s ease;
-  filter: grayscale(100%); /* Logos en gris por defecto */
-}
-
-/* Al pasar el mouse, el logo cobra color y la caja brilla morado */
-.tech-badge:hover {
-  background-color: rgba(138, 43, 226, 0.1);
-  color: var(--text-main);
-  border-color: var(--color-primary);
-  transform: scale(1.05);
-  box-shadow: 0 0 15px rgba(138, 43, 226, 0.3);
-}
-
-.tech-badge:hover i {
-  filter: grayscale(0%); /* El logo recupera sus colores originales */
-  transform: scale(1.1);
-}
+@media (max-width: 600px) { .group { grid-template-columns: 1fr; } }

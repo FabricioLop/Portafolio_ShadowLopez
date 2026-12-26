@@ -1,90 +1,112 @@
 import { Component, inject } from '@angular/core';
 import { TranslationService } from '../../services/translation.service';
+import { MANDU_START, monthsSince } from '../../utils/experience';
+import { Reveal } from '../../directives/reveal';
+import { L10n } from '../../data/projects';
 
 interface TimelineItem {
-  year: string;
+  period: string;
   type: 'education' | 'project' | 'cert' | 'work';
-  icon: string;
-  titleKey: string;
-  placeKey: string;
-  descKey: string;
+  title: L10n;
+  place: string;
+  text: L10n;
   link?: string;
-  status?: 'live' | 'inprogress' | 'offline' | 'pending';
+  /** Si está presente, se muestra la antigüedad y se recalcula sola. */
+  since?: Date;
+  /** Añade "– presente" / "– present" según el idioma activo. */
+  ongoing?: boolean;
 }
 
 @Component({
   selector: 'app-timeline',
   standalone: true,
-  imports: [],
+  imports: [Reveal],
   templateUrl: './timeline.html',
   styleUrl: './timeline.css'
 })
 export class Timeline {
   ts = inject(TranslationService);
 
-  items: TimelineItem[] = [
+  /** De lo más reciente a lo más antiguo. */
+  readonly items: TimelineItem[] = [
     {
-      year: '2022 — Presente', type: 'education', icon: '🎓',
-      titleKey: 'upc_title', placeKey: 'upc_place', descKey: 'upc_desc'
+      period: '03/2026', ongoing: true, type: 'work', since: MANDU_START,
+      title: { es: 'QA Trainee', en: 'QA Trainee' }, place: 'Mandu - Visma',
+      text: {
+        es: 'Corro y vigilo los pipelines de pruebas en Azure DevOps, valido cada versión en integración, canary y stage, y mantengo pruebas E2E con Playwright y TypeScript.',
+        en: 'I run and monitor test pipelines in Azure DevOps, validate each release in integration, canary and stage, and maintain E2E tests with Playwright and TypeScript.',
+      },
     },
     {
-      year: 'Jun 2023', type: 'cert', icon: '🏆',
-      titleKey: 'scrum_title', placeKey: 'scrum_place', descKey: 'scrum_desc',
-      link: 'https://www.scrumstudy.com/certification/verify?type=SFC&number=982605'
+      period: '11/2026', type: 'project', place: 'FastAPI, Azure, TensorFlow',
+      title: { es: 'Wawa Qhali', en: 'Wawa Qhali' }, link: 'https://github.com/WawaQhali',
+      text: {
+        es: 'Despliegue continuo en Azure y un servicio que reentrena el modelo con fotos revisadas por un médico.',
+        en: 'Continuous deployment to Azure and a service that retrains the model with doctor-reviewed photos.',
+      },
     },
     {
-      year: 'Nov 2023', type: 'cert', icon: '📊',
-      titleKey: 'rutgers_title', placeKey: 'rutgers_place', descKey: 'rutgers_desc',
-      link: 'https://www.coursera.org/verify/29TXXN27EK2X'
+      period: '11/2026', type: 'project', place: 'Spring Boot, MQTT, Azure',
+      title: { es: 'EMSafe pasa a microservicios', en: 'EMSafe moves to microservices' },
+      link: 'https://github.com/Aquitectura-Emergente',
+      text: {
+        es: 'La ingesta de sensores y la predicción con IA salen del monolito como servicios propios.',
+        en: 'Sensor ingestion and AI forecasting leave the monolith as separate services.',
+      },
     },
     {
-      year: 'Jul 2025', type: 'project', icon: '⚡',
-      titleKey: 'emsafe_title', placeKey: 'emsafe_place', descKey: 'emsafe_desc',
-      link: 'https://github.com/EMSafeUPC', status: 'pending'
+      period: '08/2026', type: 'education', place: 'Instituto Tecnológico de Buenos Aires (ITBA)',
+      title: { es: 'Misión académica en Argentina', en: 'Academic mission in Argentina' },
+      link: 'https://view.pok.tech/c/7b856d6f-f3b8-415c-bb27-c88b9534dae0',
+      text: {
+        es: 'Certificación Profesional en Ciberseguridad con IA, de 30 horas: operación de un SOC, plataformas SIEM y modelos de lenguaje para detectar y responder a incidentes. Incluyó un hackathon de SOAR y la visita a una empresa del sector.',
+        en: 'Professional Certification in Cybersecurity with AI, 30 hours: running a SOC, SIEM platforms and language models for detecting and responding to incidents. It included a SOAR hackathon and a visit to a company in the field.',
+      },
     },
     {
-      year: 'Nov 2025', type: 'cert', icon: '🔐',
-      titleKey: 'goog_title', placeKey: 'goog_place', descKey: 'goog_desc',
-      link: 'https://www.coursera.org/verify/TEZN8JZRYLK3'
+      period: '11/2025 – 12/2025', type: 'cert', place: 'Google, Coursera',
+      title: { es: 'Cursos de ciberseguridad de Google', en: 'Google cybersecurity courses' },
+      link: 'https://www.coursera.org/verify/TEZN8JZRYLK3',
+      text: {
+        es: 'Riesgos, redes, Linux, SQL, detección y respuesta, y automatización con Python.',
+        en: 'Risk, networks, Linux, SQL, detection and response, and automation with Python.',
+      },
     },
     {
-      year: 'Nov 2025', type: 'project', icon: '🐟',
-      titleKey: 'ringent_title', placeKey: 'ringent_place', descKey: 'ringent_desc',
-      link: 'https://github.com/RingenSoft', status: 'inprogress'
+      period: '11/2023', type: 'cert', place: 'Rutgers University, Coursera',
+      title: { es: 'Supply Chain Analytics Specialization', en: 'Supply Chain Analytics Specialization' },
+      link: 'https://www.coursera.org/verify/29TXXN27EK2X',
+      text: {
+        es: 'Analítica de demanda, inventarios y cadena de suministro.',
+        en: 'Demand, inventory and supply chain analytics.',
+      },
     },
     {
-      year: '2025', type: 'project', icon: '🏠',
-      titleKey: 'hogar_title', placeKey: 'hogar_place', descKey: 'hogar_desc',
-      link: 'https://hogar-fin-web-app.vercel.app/', status: 'live'
+      period: '06/2023', type: 'cert', place: 'SCRUMstudy',
+      title: { es: 'Scrum Fundamentals Certified', en: 'Scrum Fundamentals Certified' },
+      link: 'https://www.scrumstudy.com/certification/verify?type=SFC&number=982605',
+      text: { es: 'Roles, eventos y artefactos de Scrum.', en: 'Scrum roles, events and artifacts.' },
     },
     {
-      year: 'Mar 2026', type: 'project', icon: '💰',
-      titleKey: 'smartfinance_title', placeKey: 'smartfinance_place', descKey: 'smartfinance_desc',
-      link: 'https://smart-finance-api-production-42f4.up.railway.app/swagger-ui/index.html#/', status: 'inprogress'
-    },
-    {
-      year: 'Mar 2026 — Presente', type: 'work', icon: '',
-      titleKey: 'mandu_title', placeKey: 'mandu_place', descKey: 'mandu_desc'
+      period: '2022', ongoing: true, type: 'education', place: 'Universidad Peruana de Ciencias Aplicadas (UPC)',
+      title: { es: 'Ingeniería de Software', en: 'Software Engineering' },
+      text: {
+        es: 'Carrera de cinco años: arquitectura de software, bases de datos, cloud y metodologías ágiles.',
+        en: 'Five-year degree: software architecture, databases, cloud and agile methodologies.',
+      },
     },
   ];
 
-  getTypeLabel(type: string): string {
-    const t = this.ts.t().timeline;
-    if (type === 'education') return t.education_label;
-    if (type === 'cert') return t.cert_label;
-    if (type === 'work') return t.work_label;
-    return t.project_label;
+  period(item: TimelineItem): string {
+    return item.ongoing ? `${item.period} – ${this.ts.t().timeline.present}` : item.period;
   }
 
-  getStatusLabel(status?: string): string {
+  /** "9 meses" / "1 mes": calculado desde la fecha de inicio. */
+  duration(item: TimelineItem): string {
+    if (!item.since) return '';
+    const n = monthsSince(item.since);
     const t = this.ts.t().timeline;
-    if (status === 'live')       return t.status_live;
-    if (status === 'inprogress') return t.status_inprogress;
-    if (status === 'pending')    return t.status_pending;
-    return '';
+    if (n < 1) return t.month_less;
+    return `${n} ${n === 1 ? t.month_one : t.month_many}`;
   }
-
-  getTitle(key: string): string { return (this.ts.t().timeline as any)[key] ?? key; }
-  getPlace(key: string): string { return (this.ts.t().timeline as any)[key] ?? key; }
-  getDesc(key: string):  string { return (this.ts.t().timeline as any)[key] ?? key; }
 }

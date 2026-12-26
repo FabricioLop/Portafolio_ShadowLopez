@@ -1,110 +1,71 @@
-<section id="projects" class="projects-section">
-  <h2 class="section-title">{{ ts.t().projects.title }} <span class="highlight">{{ ts.t().projects.title_highlight }}</span></h2>
+<section id="projects" class="projects wrap">
+  <header class="head">
+    <h2>{{ ts.t().projects.title }}</h2>
+    <p>{{ ts.t().projects.intro }}</p>
+  </header>
 
-  <!-- En Desarrollo -->
-  <div class="project-group">
-    <div class="group-header">
-      <span class="group-dot wip"></span>
-      <span class="group-label">{{ ts.t().projects.group_wip }}</span>
+  <!-- Caso principal -->
+  <article class="case">
+    <div class="case-top" appReveal>
+      <div>
+        <h3 class="case-name">{{ featured.name }}</h3>
+        <p class="meta">{{ featured.year }} / {{ status(featured.status) }}</p>
+      </div>
+      <div class="case-text">
+        <p class="case-summary">{{ featured.summary[ts.lang()] }}</p>
+        <p><strong>{{ ts.t().projects.my_part }}</strong> {{ featured.role[ts.lang()] }}</p>
+        <p class="links">
+          <a class="link" [href]="featured.repo" target="_blank" rel="noopener noreferrer"
+             [attr.aria-label]="ts.t().projects.repo + ': ' + featured.name">{{ ts.t().projects.repo }}</a>
+          <a class="link" [href]="featured.live" target="_blank" rel="noopener noreferrer"
+             [attr.aria-label]="ts.t().projects.live + ': ' + featured.name">{{ ts.t().projects.live }}</a>
+        </p>
+      </div>
     </div>
 
-    <div class="projects-grid">
+    <figure class="pipeline" appReveal>
+      <figcaption>{{ ts.t().projects.pipeline }}</figcaption>
+      <ol>
+        @for (step of featured.pipeline; track step.title.en) {
+          <li>
+            <h4>{{ step.title[ts.lang()] }}</h4>
+            <p>{{ step.text[ts.lang()] }}</p>
+          </li>
+        }
+      </ol>
+    </figure>
 
-      <!-- SmartFinance-Core -->
-      <div class="project-card slide-up delay-1 featured">
-        <div class="project-content">
-          <div class="project-header">
-            <h3>SmartFinance-Core</h3>
-            <span class="status-badge wip">{{ ts.t().projects.badge_wip }}</span>
-          </div>
-          <p class="role">{{ ts.t().projects.role_smartfinance }}</p>
-          <p class="description">{{ ts.t().projects.desc_smartfinance }}</p>
-          <div class="feature-pills">
-            <span class="pill">Bot WhatsApp + Gemini IA</span>
-            <span class="pill">Automatización n8n</span>
-            <span class="pill">AWS EC2</span>
-            <span class="pill">Predicciones Python</span>
-          </div>
-          <div class="tech-stack">
-            <span>Angular</span><span>Spring Boot</span><span>Python</span>
-            <span>n8n</span><span>Docker</span><span>AWS</span>
-            <span>Railway</span><span>GitHub Actions</span><span>Flyway</span><span>MySQL</span>
-          </div>
+    <div class="pillars" appReveal>
+      @for (p of featured.pillars; track p.title.en) {
+        <div>
+          <h4>{{ p.title[ts.lang()] }}</h4>
+          <p>{{ p.text[ts.lang()] }}</p>
         </div>
-        <div class="project-links">
-          <a href="https://smart-finance-api-production-42f4.up.railway.app/swagger-ui/index.html#/" target="_blank" class="btn-live">{{ ts.t().projects.btn_api }}</a>
-          <a href="https://github.com/SmartFinance-Core" target="_blank" class="btn-github-small">GitHub</a>
-        </div>
-      </div>
-
-      <!-- EMSafe -->
-      <div class="project-card slide-up delay-2">
-        <div class="project-content">
-          <div class="project-header">
-            <h3>EMSafe</h3>
-            <span class="status-badge pending">{{ ts.t().projects.badge_deploy_pending }}</span>
-          </div>
-          <p class="role">{{ ts.t().projects.role_emsafe }}</p>
-          <p class="description">{{ ts.t().projects.desc_emsafe }}</p>
-          <div class="tech-stack">
-            <span>Java</span><span>Spring Boot</span><span>Angular</span><span>AWS</span><span>Jenkins</span><span>IoT Ready</span>
-          </div>
-        </div>
-        <div class="project-links">
-          <a href="https://github.com/EMSafeUPC" target="_blank" class="btn-github-small">GitHub</a>
-        </div>
-      </div>
-
+      }
     </div>
-  </div>
+    <p class="meta stack">{{ featured.stack.join(', ') }}</p>
+  </article>
 
-  <!-- Terminados & Desplegados -->
-  <div class="project-group">
-    <div class="group-header">
-      <span class="group-dot done"></span>
-      <span class="group-label">{{ ts.t().projects.group_done }}</span>
-    </div>
-
-    <div class="projects-grid">
-
-      <!-- HogarFin -->
-      <div class="project-card slide-up delay-3">
-        <div class="project-content">
-          <div class="project-header">
-            <h3>HogarFin</h3>
-            <span class="status-badge online">{{ ts.t().projects.badge_live }}</span>
-          </div>
-          <p class="role">{{ ts.t().projects.role_hogarfin }}</p>
-          <p class="description">{{ ts.t().projects.desc_hogarfin }}</p>
-          <div class="tech-stack">
-            <span>Next.js</span><span>Supabase Auth</span><span>Realtime DB</span><span>PostgreSQL</span><span>Tailwind</span>
-          </div>
-        </div>
-        <div class="project-links">
-          <a href="https://hogar-fin-web-app.vercel.app/" target="_blank" class="btn-live">{{ ts.t().projects.btn_live }}</a>
-          <a href="https://github.com/Finanzas-e-Ingeneria-Economica/HogarFin-Web-App" target="_blank" class="btn-github-small">GitHub</a>
-        </div>
+  <!-- El resto, como filas -->
+  @for (p of projects; track p.name) {
+    <article class="row" appReveal>
+      <div>
+        <h3>{{ p.name }}</h3>
+        <p class="meta">{{ p.year }} / {{ status(p.status) }}</p>
       </div>
-
-      <!-- RingentSoft -->
-      <div class="project-card slide-up delay-4">
-        <div class="project-content">
-          <div class="project-header">
-            <h3>RingentSoft</h3>
-            <span class="status-badge done">{{ ts.t().projects.badge_done }}</span>
-          </div>
-          <p class="role">{{ ts.t().projects.role_ringent }}</p>
-          <p class="description">{{ ts.t().projects.desc_ringent }}</p>
-          <div class="tech-stack">
-            <span>Angular</span><span>FastAPI</span><span>MySQL</span><span>API REST</span><span>DDD</span>
-          </div>
-        </div>
-        <div class="project-links">
-          <a href="https://github.com/RingenSoft" target="_blank" class="btn-github-small full">GitHub</a>
-        </div>
+      <div>
+        <p class="disciplines">{{ disciplines(p) }}</p>
+        <p class="summary">{{ p.summary[ts.lang()] }}</p>
+        <p class="meta stack">{{ p.stack.join(', ') }}</p>
       </div>
-
-    </div>
-  </div>
-
+      <p class="links">
+        <a class="link" [href]="p.repo" target="_blank" rel="noopener noreferrer"
+           [attr.aria-label]="ts.t().projects.repo + ': ' + p.name">{{ ts.t().projects.repo }}</a>
+        @if (p.live) {
+          <a class="link" [href]="p.live" target="_blank" rel="noopener noreferrer"
+             [attr.aria-label]="ts.t().projects.live + ': ' + p.name">{{ ts.t().projects.live }}</a>
+        }
+      </p>
+    </article>
+  }
 </section>

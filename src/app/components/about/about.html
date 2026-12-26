@@ -1,135 +1,22 @@
-<section id="about" class="about-section">
-  <div class="about-container">
+<section id="about" class="section wrap">
+  <header class="section-side">
+    <h2>{{ ts.t().about.title }}</h2>
+    <dl class="now">
+      @for (n of now(); track n.key) {
+        <div><dt>{{ n.key }}</dt><dd>{{ n.value }}</dd></div>
+      }
+    </dl>
+  </header>
 
-    <div class="about-header slide-in">
-      <h2 class="section-title">{{ ts.t().about.title }} <span class="highlight">{{ ts.t().about.title_highlight }}</span></h2>
+  <div>
+    <p class="lead" appReveal>{{ ts.t().about.lead }}</p>
+    <div class="principles">
+      @for (p of principles(); track p.title) {
+        <div appReveal>
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.text }}</p>
+        </div>
+      }
     </div>
-
-    <div class="about-main-grid">
-
-      <!-- Columna izquierda -->
-      <div class="about-left slide-in-left">
-        <div class="avatar-wrapper">
-          <div class="avatar-frame">
-            <img src="assets/perfil.jpeg" alt="Fabricio Lopez" class="avatar-img"
-                 loading="lazy" decoding="async">
-            <div class="avatar-tint"></div>
-          </div>
-          <div class="avatar-badge">
-            <span class="pulse-dot"></span> {{ ts.t().about.available }}
-          </div>
-        </div>
-
-        <div class="interests-block">
-          <p class="interests-label">{{ ts.t().about.interests_label }}</p>
-          <div class="chips">
-            <span class="chip">Iced Latte</span>
-            <span class="chip">Anime</span>
-            <span class="chip">Gym</span>
-            <span class="chip">Lectura</span>
-            <span class="chip">Tech</span>
-            <span class="chip">Estrategia</span>
-          </div>
-        </div>
-
-        <div class="learning-block">
-          <p class="learning-label">{{ ts.t().about.learning_label }}</p>
-          <div class="learning-tags">
-            <span class="learning-tag">DevSecOps</span>
-            <span class="learning-tag">AWS Solutions Architect</span>
-            <span class="learning-tag">AI Engineering</span>
-          </div>
-        </div>
-
-        <div class="langs-block">
-          <p class="langs-label">{{ ts.t().about.langs_label }}</p>
-          <div class="lang-item">
-            <span class="lang-name">{{ ts.t().about.lang_es }}</span>
-            <span class="lang-level native">{{ ts.t().about.lang_es_level }}</span>
-          </div>
-          <div class="lang-item">
-            <span class="lang-name">{{ ts.t().about.lang_en }}</span>
-            <span class="lang-level intermediate">{{ ts.t().about.lang_en_level }}</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Columna derecha -->
-      <div class="about-right slide-in-right">
-        <p class="lead-text">{{ ts.t().about.lead }}</p>
-
-        <!-- Ahora mismo -->
-        <div class="now-row">
-          <div class="now-entry">
-            <span class="now-key">{{ ts.t().about.now_working_key }}</span>
-            <span class="now-val">{{ ts.t().about.now_working_val }}</span>
-          </div>
-          <div class="now-entry">
-            <span class="now-key">{{ ts.t().about.now_building_key }}</span>
-            <span class="now-val">{{ ts.t().about.now_building_val }}</span>
-          </div>
-          <div class="now-entry">
-            <span class="now-key">{{ ts.t().about.now_studying_key }}</span>
-            <span class="now-val">{{ ts.t().about.now_studying_val }}</span>
-          </div>
-        </div>
-
-        <!-- Principios — grid 2x2 con número como marca de agua -->
-        <div class="principles-grid">
-          <div class="principle-card">
-            <span class="pc-watermark">01</span>
-            <div class="pc-content">
-              <h3 class="pc-title">{{ ts.t().about.vision_title }}</h3>
-              <p class="pc-desc">{{ ts.t().about.vision_desc }}</p>
-            </div>
-          </div>
-          <div class="principle-card">
-            <span class="pc-watermark">02</span>
-            <div class="pc-content">
-              <h3 class="pc-title">{{ ts.t().about.value_title }}</h3>
-              <p class="pc-desc">{{ ts.t().about.value_desc }}</p>
-            </div>
-          </div>
-          <div class="principle-card">
-            <span class="pc-watermark">03</span>
-            <div class="pc-content">
-              <h3 class="pc-title">{{ ts.t().about.philosophy_title }}</h3>
-              <p class="pc-desc">{{ ts.t().about.philosophy_desc }}</p>
-            </div>
-          </div>
-          <div class="principle-card">
-            <span class="pc-watermark">04</span>
-            <div class="pc-content">
-              <h3 class="pc-title">{{ ts.t().about.discipline_title }}</h3>
-              <p class="pc-desc">{{ ts.t().about.discipline_desc }}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Stats -->
-    <div class="stats-bar">
-      <div class="stat-item">
-        <span class="stat-number">{{ certs() }}+</span>
-        <span class="stat-label">{{ ts.t().about.stat_certs }}</span>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat-item">
-        <span class="stat-number">{{ projects() }}</span>
-        <span class="stat-label">{{ ts.t().about.stat_projects }}</span>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat-item">
-        <span class="stat-number">{{ langs() }}</span>
-        <span class="stat-label">{{ ts.t().about.stat_langs }}</span>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat-item">
-        <span class="stat-number">{{ months() }}+</span>
-        <span class="stat-label">{{ ts.t().about.stat_months }}</span>
-      </div>
-    </div>
-
   </div>
 </section>
